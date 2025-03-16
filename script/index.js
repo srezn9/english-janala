@@ -15,34 +15,48 @@ function loadData (){
 }
 loadData();
 
-// "data": [
-// {
-// "id": 101,
-// "level_no": 1,
-// "lessonName": "Basic Vocabulary"
-// },
-
-
 // show buttons
-function displayData (data) {
+
+function displayData(data) {
     const lessonContainer = document.getElementById("lesson-container");
     lessonContainer.innerHTML = "";
 
     for (let element of data) {
-        // console.log(element);
         const dataDiv = document.createElement("div");
-        dataDiv.innerHTML = `<button id = "btn-${element.id}" class="btn btn-outline btn-primary"><img src="./assets/fa-book-open.png" alt=""> Lesson-${element.level_no}</button>`;
+        dataDiv.innerHTML = `<button id="btn-${element.id}" class="btn btn-outline btn-primary lesson-btn">
+            <img src="./assets/fa-book-open.png" alt=""> Lesson-${element.level_no}
+        </button>`;
         lessonContainer.append(dataDiv);
 
         const button = document.getElementById(`btn-${element.id}`);
         button.addEventListener("click", () => {
+            setActiveLesson(button);
             loadWords(element.level_no);
         });
     }
 }
 
+// highlight the active lesson button
+function setActiveLesson(activeButton) {
+    document.querySelectorAll(".lesson-btn").forEach(btn => {
+        btn.classList.remove("btn-active"); 
+    });
+    activeButton.classList.add("btn-active");
+}
+
+const style = document.createElement("style");
+style.innerHTML = `
+    .btn-active {
+        background-color: #1d4ed8 !important; /* Change color */
+        color: white !important;
+        border-color: #1e40af !important;
+    }
+`;
+document.head.appendChild(style);
+
+
 // lesson button load words.
-// 
+
 function loadWords(levelId) {
     // hide the default msg
     document.getElementById("default-message").style.display = "none";
@@ -80,7 +94,7 @@ function loadWords(levelId) {
                         <p class="text-gray-600 text-sm mt-2">Meaning / Pronunciation</p>
                         <p class="text-lg font-medium text-gray-700 mt-1">"${item.meaning}"</p>
                         <div class="flex gap-20 mt-4">
-                            <button class="btn">
+                            <button data-id="${item.id}"class="details-btn btn">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
   <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
 </svg>
@@ -96,6 +110,13 @@ function loadWords(levelId) {
                     `;
                     wordsContainer.append(wordDiv);
                 });
+
+                document.querySelectorAll(".details-btn").forEach(button => {
+                    button.addEventListener("click", () => {
+                        fetchWordDetails(button.dataset.id);
+                    });
+                });
+
             } else {
                 noVocabMessage.classList.remove("hidden");
             }
@@ -105,6 +126,41 @@ function loadWords(levelId) {
             console.error("Error fetching words:", error);
         });
 }
+
+
+// api3 word details 
+function fetchWordDetails(wordId) {
+    fetch(`https://openapi.programming-hero.com/api/word/${wordId}`)
+        .then(response => response.json())
+        .then(data => {
+            console.log("API-03 Response:", data);
+
+            if (data.status === true && data.data) {
+              
+             document.getElementById("modal-word").textContent = data.data.word;
+                document.getElementById("modal-pronunciation").textContent =data.data.pronunciation || "No pronunciation available";
+            document.getElementById("modal-example").textContent = data.data.sentence || "No example sentence available";
+                document.getElementById("modal-synonyms").textContent = data.data.synonyms?.join(", ") || "No synonyms available";
+                
+                // modal
+                document.getElementById("details-modal").classList.remove("hidden");
+            } else {
+                alert("Word details not found!");
+            }
+        })
+        .catch(error => {
+            console.error("Error fetching word details:", error);
+            alert("Failed to load word details.");
+        });
+}
+// modal button close
+
+document.getElementById("close-modal").addEventListener("click", () => {
+    document.getElementById("details-modal").classList.add("hidden");
+});
+
+
+
 
 
 
@@ -149,7 +205,7 @@ function handleLogin(event) {
 
    }
 
-// to attach the function to form submit event
+// to attach the function to form submit
 document.getElementById("loginForm").addEventListener("submit", handleLogin);
 
 
