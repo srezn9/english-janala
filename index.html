@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment-06</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;}
+    
+    /* .hidden-content{
+      display: none;
+    } */
+</style>
+</head>
+<body>
+    <header>
+        <!-- navbar -->
+        <nav id="navbar" class="hidden-content">
+            <div class="navbar bg-base-100 shadow-sm">
+                <div class="flex-1 flex gap-2">
+                  <a class="text-lg font-semibold">English</a>
+                  <img src="./assets/logo.png" alt="">
+                  <a class="text-lg">জানালা</a>
+                </div>
+                <div class="flex gap-3">
+                    
+                  <a href="#faq"><button class="btn btn-outline btn-primary">
+                      
+                        <img src="./assets/fa-circle-question.png" alt="">
+                     
+                      FAQ</button></a> 
+                    
+                    <a href="#vocab">
+                      <button class="btn btn-outline btn-primary"> <img src="./assets/fa-book-open.png" alt="">
+                        Learn</button></a>
+                      <button class="btn btn-outline btn-primary"> <img src="./assets/fa-arrow-right-from-bracket.png" alt=""> Logout</button>
+                </div>
+              </div>
+        </nav>
+        <!-- banner -->
+        <div id="banner" class="hero w-11/12 mx-auto bg-base-200 min-h-screen">
+            <div class="hero-content flex-col lg:flex-row-reverse">
+              <img
+                src="./assets/hero-student.png"
+                class="max-w-sm rounded-lg" />
+              <div>
+                <h1 class="text-5xl font-bold"><span class="text-[#00BCFF]">English</span> is Easy!!</h1>
+                <p class="py-6 text-[#18181B90] font-semibold" >
+                    আজ থেকেই আপনার ভাষা শেখার যাত্রা শুরু করুন। আপনি যদি নতুন হন অথবা <br> আপনার দক্ষতা বাড়াতে চান, আমাদের Interactive Lessons আপনাকে নিয়ে <br> যাবে অন্য একটি Level এ
+                </p>
+                <form id="loginForm">
+                  <div class="flex flex-col gap-5">
+                    <input id="username" type="text" placeholder="Enter Your Name" class="input" /> 
+                <input id="password" type="text" placeholder="1234" class="input" /> 
+            </div>
+                <button class="btn btn-primary mt-5">Get Started</button>
+                </form>
+                
+                
+                
+              </div>
+            </div>
+          </div>
+    </header>
+    <main class="hidden-content w-11/12 mx-auto">
+
+      <!-- vocab section -->
+
+      <section id="vocab" class="my-20">
+        <h1  class="text-5xl font-bold text-center py-20"><span class="text-[#00BCFF]">Let's</span> Learn Vocabularies</h1>
+        <div class="flex justify-center gap-4" id="lesson-container"></div>
+
+        <!-- words to display -->
+        <div id="words-container" class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          
+        </div>
+
+        <!-- no selected lesson -->
+        <div id="default-message" class="flex flex-col  justify-center items-center text-center">
+          <p>আপনি এখনো কোন Lesson Select করেননি</p>
+          <h1 class="text-xl font-bold">একটি Lesson Select করুন।</h1>
+      </div>
+        <!-- not found -->
+        <div id="no-vocab-message" class=" hidden flex flex-col items-center text-center">
+          <img src="./assets/alert-error.png" alt="">
+          <p>এই Lesson এ এখনো কোন Vocabulary যুক্ত করা হয়নি।</p>
+          <h1 class="text-xl font-bold">নেক্সট Lesson এ যান</h1>
+      </div>
+         
+        
+      </section>
+
+      <!-- faq section -->
+        <section id="faq" class="my-20">
+            <h1  class="text-5xl font-bold text-center py-20"><span class="text-[#00BCFF]">Frequently</span> Asked Questions</h1>
+            <div class="collapse collapse-plus bg-base-100 border border-base-300">
+                <input type="radio" name="my-accordion-3" checked="checked" />
+                <div class="collapse-title font-semibold">1. Tell the difference between var, let, and const.</div>
+                <div class="collapse-content text-sm">Var: Old method(es5),function scope, re-declare kora jaay.
+                  const:New method.(es6), block scope. re-declare kora jayna.
+                  let:  New method(es6),block scope, re-declare kora jaay.
+                </div>
+              </div>
+              <div class="collapse collapse-plus bg-base-100 border border-base-300">
+                <input type="radio" name="my-accordion-3" />
+                <div class="collapse-title font-semibold">2. Tell the difference between map(), forEach(), and filter()</div>
+                <div class="collapse-content text-sm">map:Works in every element, returns new array.
+                  forEach: works in every element, doesnt return anything.
+                  filter: chooses elements based on condition, returns new array.
+                </div>
+              </div>
+              <div class="collapse collapse-plus bg-base-100 border border-base-300">
+                <input type="radio" name="my-accordion-3" />
+                <div class="collapse-title font-semibold">3. Explain arrow functions and how they are different from regular functions</div>
+                <div class="collapse-content text-sm">A shorter and modern way to write function. In array function 'this' doesn't change while in regular function 'this' changes based on how it's called.</div>
+              </div>
+              <div class="collapse collapse-plus bg-base-100 border border-base-300">
+                <input type="radio" name="my-accordion-3" />
+                <div class="collapse-title font-semibold">4. How JavaScript Promises work</div>
+                <div class="collapse-content text-sm"> Handle asynchronous tasks like fetching data.  It has three states: Pending (waiting), Resolved (success), and Rejected (failed). Use .then() for success and .catch() for errors.</div>
+              </div>
+              <div class="collapse collapse-plus bg-base-100 border border-base-300">
+                <input type="radio" name="my-accordion-3" />
+                <div class="collapse-title font-semibold">5. How closures work in JavaScript</div>
+                <div class="collapse-content text-sm">A closure happens when an inner function remembers and accesses variables from its outer function, even after execution</div>
+              </div>
+        </section>
+    </main>
+    <!-- footer section -->
+    <footer>
+      <div class="flex justify-between mx-20 mb-20 mt-40">
+        <div class="flex flex-col gap-4">
+          <div class="flex-1 flex gap-2">
+            <a class="text-lg font-semibold">English</a>
+            <img src="./assets/logo.png" alt="">
+            <a class="text-lg">জানালা</a>
+          </div>
+          <h4 class="text-sm font-semibold">ইংরেজি শিখুন সহজে</h4>
+          <p class="text-xs">Providing ED-Tech Applications since 2025</p>
+        </div>
+        <div class="flex gap-3 pt-20">
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="20"  viewBox="0 0 30 30">
+            <path d="M15,3C8.373,3,3,8.373,3,15c0,6.016,4.432,10.984,10.206,11.852V18.18h-2.969v-3.154h2.969v-2.099c0-3.475,1.693-5,4.581-5 c1.383,0,2.115,0.103,2.461,0.149v2.753h-1.97c-1.226,0-1.654,1.163-1.654,2.473v1.724h3.593L19.73,18.18h-3.106v8.697 C22.481,26.083,27,21.075,27,15C27,8.373,21.627,3,15,3z"></path>
+        </svg></a>
+
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="20" viewBox="0 0 50 50">
+          <path d="M 44.898438 14.5 C 44.5 12.300781 42.601563 10.699219 40.398438 10.199219 C 37.101563 9.5 31 9 24.398438 9 C 17.800781 9 11.601563 9.5 8.300781 10.199219 C 6.101563 10.699219 4.199219 12.199219 3.800781 14.5 C 3.398438 17 3 20.5 3 25 C 3 29.5 3.398438 33 3.898438 35.5 C 4.300781 37.699219 6.199219 39.300781 8.398438 39.800781 C 11.898438 40.5 17.898438 41 24.5 41 C 31.101563 41 37.101563 40.5 40.601563 39.800781 C 42.800781 39.300781 44.699219 37.800781 45.101563 35.5 C 45.5 33 46 29.398438 46.101563 25 C 45.898438 20.5 45.398438 17 44.898438 14.5 Z M 19 32 L 19 18 L 31.199219 25 Z"></path>
+          </svg></a>
+
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+            <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="15" viewBox="0 0 50 50">
+              <path d="M 16 3 C 8.8324839 3 3 8.8324839 3 16 L 3 34 C 3 41.167516 8.8324839 47 16 47 L 34 47 C 41.167516 47 47 41.167516 47 34 L 47 16 C 47 8.8324839 41.167516 3 34 3 L 16 3 z M 16 5 L 34 5 C 40.086484 5 45 9.9135161 45 16 L 45 34 C 45 40.086484 40.086484 45 34 45 L 16 45 C 9.9135161 45 5 40.086484 5 34 L 5 16 C 5 9.9135161 9.9135161 5 16 5 z M 37 11 A 2 2 0 0 0 35 13 A 2 2 0 0 0 37 15 A 2 2 0 0 0 39 13 A 2 2 0 0 0 37 11 z M 25 14 C 18.936712 14 14 18.936712 14 25 C 14 31.063288 18.936712 36 25 36 C 31.063288 36 36 31.063288 36 25 C 36 18.936712 31.063288 14 25 14 z M 25 16 C 29.982407 16 34 20.017593 34 25 C 34 29.982407 29.982407 34 25 34 C 20.017593 34 16 29.982407 16 25 C 16 20.017593 20.017593 16 25 16 z"></path>
+              </svg> 
+          </a>
+          
+        
+          
+        </div>
+      </div>
+    </footer>
+
+
+
+    <!-- script -->
+     <script src="./script/index.js"></script>
+</body>
+</html>
