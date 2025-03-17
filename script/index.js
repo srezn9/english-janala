@@ -86,13 +86,17 @@ function loadWords(levelId) {
                 wordsContainer.classList.add("grid", "grid-cols-1", "sm:grid-cols-2", "lg:grid-cols-3", "gap-6", "mt-6");
 
                 data.data.forEach(item => {
+
+                    const word = item.word?.trim() || "Unknown Word";
+                    const meaning = item.meaning?.trim() || "No meaning available";
+
                     const wordDiv = document.createElement("div");
                     wordDiv.className = "bg-white border border-gray-300 shadow-md rounded-xl p-6 text-center flex flex-col items-center justify-center min-h-[50vh] w-full";
                     
                     wordDiv.innerHTML = `
-                        <h3 class="text-2xl font-bold text-gray-800">${item.word}</h3>
+                        <h3 class="text-2xl font-bold text-gray-800">${word}</h3>
                         <p class="text-gray-600 text-sm mt-2">Meaning / Pronunciation</p>
-                        <p class="text-lg font-medium text-gray-700 mt-1">"${item.meaning}"</p>
+                        <p class="text-lg font-medium text-gray-700 mt-1">"${meaning}"</p>
                         <div class="flex gap-20 mt-4">
                             <button data-id="${item.id}"class="details-btn btn">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
@@ -140,7 +144,7 @@ function fetchWordDetails(wordId) {
              document.getElementById("modal-word").textContent = data.data.word;
                 document.getElementById("modal-pronunciation").textContent =data.data.pronunciation || "No pronunciation available";
             document.getElementById("modal-example").textContent = data.data.sentence || "No example sentence available";
-                document.getElementById("modal-synonyms").textContent = data.data.synonyms?.join(", ") || "No synonyms available";
+                document.getElementById("modal-synonyms").textContent = data.data.synonyms?.join(", ") || "";
                 
                 // modal
                 document.getElementById("details-modal").classList.remove("hidden");
@@ -181,7 +185,7 @@ document.querySelector("a[href='#vocab']").addEventListener("click", function (e
 
 
 // login form
-function handleLogin(event) {
+    function handleLogin(event) {
     event.preventDefault(); 
 
     const nameInput = document.getElementById("username");
@@ -200,13 +204,12 @@ function handleLogin(event) {
         return;
     }
 
-    //  success alert
     alert("Login successful! Welcome, " + name);
 
    }
 
-// to attach the function to form submit
-document.getElementById("loginForm").addEventListener("submit", handleLogin);
+    // to attach the function to form submit
+    document.getElementById("loginForm").addEventListener("submit", handleLogin);
 
 
 
